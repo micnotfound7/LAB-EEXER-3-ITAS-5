@@ -102,9 +102,7 @@ app.get('/users', (req: Request, res: Response) => {
   try {
     const allUsers = database.getAllUsers();
     const usersInfo = allUsers.map(user => ({
-      id: user.id,
-      username: user.username,
-      role: user.role
+      
     }));
 
     res.status(200).json({
@@ -117,16 +115,12 @@ app.get('/users', (req: Request, res: Response) => {
   }
 });
 
-// ==================== ERROR HANDLING ====================
 
-/**
- * 404 handler
- */
 app.use((req: Request, res: Response) => {
   res.status(404).json({ message: 'Route not found' });
 });
 
-// Start the server
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+ 

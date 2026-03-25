@@ -65,8 +65,7 @@ app.post('/login', async (req, res) => {
  */
 app.get('/user-profile', auth_middleware_1.authenticateToken, (req, res) => {
     res.status(200).json({
-        message: 'Welcome to your profile.',
-        user: req.user
+        message: 'Welcome to your profile.'
     });
 });
 /**
@@ -93,11 +92,7 @@ app.get('/health', (req, res) => {
 app.get('/users', (req, res) => {
     try {
         const allUsers = database_1.database.getAllUsers();
-        const usersInfo = allUsers.map(user => ({
-            id: user.id,
-            username: user.username,
-            role: user.role
-        }));
+        const usersInfo = allUsers.map(user => ({}));
         res.status(200).json({
             message: 'All registered users',
             users: usersInfo
@@ -108,68 +103,10 @@ app.get('/users', (req, res) => {
         res.status(500).json({ message });
     }
 });
-// ==================== ERROR HANDLING ====================
-/**
- * 404 handler
- */
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });
 });
-// Start the server
 app.listen(PORT, () => {
-    console.log(`
-╔═══════════════════════════════════════════════════════════════╗
-║  Authentication & Authorization Lab Exercise - LabExer3      ║
-║          Server running on port ${PORT}                        ║
-╚═══════════════════════════════════════════════════════════════╝
-
-📋 DEFAULT TEST USERS (Pre-configured):
-  ┌─ USER ACCOUNT
-  │  Username: user_account
-  │  Password: user123
-  │  Role: USER (limited access)
-  │
-  └─ ADMIN ACCOUNT
-     Username: admin_account
-     Password: admin123
-     Role: ADMIN (full access)
-
-PUBLIC ROUTES (No JWT required):
-  POST   /register               - Register a new user (with optional role)
-  POST   /login                  - Login and get JWT token
-  GET    /health                 - Health check
-  GET    /users                  - List all users with their roles
-
-PROTECTED ROUTES (require valid JWT token):
-  GET    /user-profile           - View your profile (USER & ADMIN)
-  GET    /admin-dashboard        - Admin only dashboard (ADMIN role required)
-
-QUICK START:
-  1. Register with: POST /register
-     { "username": "newuser", "password": "pass123", "role": "ADMIN" }
-     
-  2. Login with: POST /login
-     { "username": "newuser", "password": "pass123" }
-  
-  3. Copy the accessToken from response
-  
-  4. Use token in headers: Authorization: Bearer <token>
-  
-  5. Test protected routes with the token
-
-EXAMPLE REGISTRATION REQUESTS:
-  Register as USER:  { "username": "alice", "password": "pass123", "role": "USER" }
-  Register as ADMIN: { "username": "bob", "password": "pass123", "role": "ADMIN" }
-  Register (default USER): { "username": "charlie", "password": "pass123" }
-
-TESTING ROLE-BASED ACCESS:
-  1. Register as USER: { "username": "user1", "password": "pass123", "role": "USER" }
-  2. Login and get token
-  3. Try GET /admin-dashboard → 403 Forbidden ❌
-  
-  4. Register as ADMIN: { "username": "admin1", "password": "pass123", "role": "ADMIN" }
-  5. Login and get token
-  6. Try GET /admin-dashboard → 200 OK ✅
-  `);
+    console.log(`Server running on port ${PORT}`);
 });
 //# sourceMappingURL=index.js.map

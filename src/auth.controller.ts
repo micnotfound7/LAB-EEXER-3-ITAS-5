@@ -20,18 +20,22 @@ export class AuthController {
  
     const hashedPassword = await bcrypt.hash(password, 10);
 
-
+    const userRole = role || 'USER';
     const newUser: User = {
       id: Date.now().toString(), 
       username,
       password: hashedPassword,
-      role: role || 'USER' 
+      role: userRole 
     };
 
    
     database.addUser(newUser);
 
-    return { message: 'User registered successfully!' };
+    const message = userRole === 'ADMIN' 
+      ? 'Admin registered successfully!' 
+      : 'User registered successfully!';
+    
+    return { message };
   }
 
   

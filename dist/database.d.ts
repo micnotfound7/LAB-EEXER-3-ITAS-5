@@ -2,9 +2,6 @@ import { User, UserRole } from './types';
 declare class Database {
     private users;
     constructor();
-    /**
-     * Initialize database with default test users
-     */
     private initializeDefaultUsers;
     addUser(user: User): void;
     findUserByUsername(username: string): User | undefined;
